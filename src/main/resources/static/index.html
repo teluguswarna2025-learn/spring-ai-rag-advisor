@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ChatBot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 700px;
+            margin: 50px auto;
+        }
+
+        h1 {
+            color: #1976d2;
+        }
+
+        input {
+            width: 500px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125aa0;
+        }
+
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<h1>AI ChatBot</h1>
+
+<input
+        type="text"
+        id="prompt"
+        placeholder="Ask anything..."
+>
+
+<button onclick="askAI()">
+    Ask
+</button>
+
+<div id="response">
+    AI response will appear here...
+</div>
+
+<script>
+
+    async function askAI() {
+
+        const prompt =
+            document.getElementById("prompt").value;
+
+        document.getElementById("response")
+            .innerHTML = "Thinking...";
+
+        try {
+
+            const response = await fetch(
+                `http://localhost:8080/api/ollama/${encodeURIComponent(prompt)}`
+            );
+
+            const data = await response.text();
+
+            document.getElementById("response")
+                .innerHTML = data;
+
+        } catch (error) {
+
+            document.getElementById("response")
+                .innerHTML =
+                "Error calling AI service";
+        }
+    }
+
+</script>
+
+</body>
+</html>
