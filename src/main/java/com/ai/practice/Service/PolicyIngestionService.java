@@ -75,6 +75,9 @@ public class PolicyIngestionService {
 
         List<Document> chunks = splitter.apply(docs);
         vectorStore.add(chunks);
+        chunks.forEach(chunk ->
+                System.out.println(chunk.getMetadata())
+        );
         return chunks.size();
     }
 

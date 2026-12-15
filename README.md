@@ -152,3 +152,280 @@ public class PolicyIngestionService {
         }
     }
 }
+
+
+
+===============================================================================
+
+# Day 3 – Embeddings, Vector Store, Metadata & RAG
+
+Embeddings
+
+✅ Understood what embeddings are and why they are used.
+
+✅ Generated embeddings using Spring AI's EmbeddingModel.
+
+    float[] vector = embeddingModel.embed(text);
+
+✅ Learned that semantically similar texts produce similar vectors.
+
+Examples:
+
+    leave ≈ vacation
+    leave ≠ banana
+
+✅ Understood that embeddings convert text into numerical vectors for semantic similarity comparison.
+
+--------------------------------------------------
+
+Chunking
+
+✅ Used TokenTextSplitter.
+
+    TokenTextSplitter splitter = new TokenTextSplitter();
+
+✅ Split large documents into smaller chunks before vectorization.
+
+✅ Understood why chunking is required:
+
+    Large Document
+          ↓
+      Small Chunks
+          ↓
+      Embeddings
+          ↓
+      Vector Store
+
+✅ Learned the impact of chunk size on retrieval quality.
+
+--------------------------------------------------
+
+Vector Store
+
+✅ Configured and used InMemoryVectorStore.
+
+✅ Stored document chunks in the vector database.
+
+    vectorStore.add(chunks);
+
+✅ Understood that Vector Store saves embeddings and associated metadata for retrieval.
+
+--------------------------------------------------
+
+Retrieval & Similarity Search
+
+✅ Performed semantic search using:
+
+    vectorStore.similaritySearch(...)
+
+✅ Used topK() to control the number of retrieved chunks.
+
+✅ Used similarityThreshold() to filter low-quality matches.
+
+✅ Compared different threshold and topK values to understand retrieval tuning.
+
+✅ Printed and analyzed similarity scores.
+
+    System.out.println(doc.getScore());
+
+✅ Learned how vector search finds semantically relevant content rather than exact keyword matches.
+
+--------------------------------------------------
+
+Metadata
+
+✅ Created metadata for documents.
+
+    file.getMetadata().put("department", "HR");
+    file.getMetadata().put("policyType", "leave");
+
+✅ Propagated metadata to chunked documents.
+
+✅ Implemented metadata-based retrieval.
+
+✅ Used metadata filters.
+
+Examples:
+
+    .filterExpression("policyType == 'vacation'")
+
+    .filterExpression("department == 'Finance'")
+
+    .filterExpression(
+        "department == 'HR' && policyType == 'leave'"
+    )
+
+✅ Understood how enterprise RAG systems combine semantic search and metadata filtering.
+
+--------------------------------------------------
+
+Document Ingestion
+
+✅ Loaded individual documents using Spring AI TextReader.
+
+    TextReader reader = new TextReader(resource);
+
+✅ Implemented multiple document ingestion.
+
+    classpath*:policies/*.txt
+
+✅ Used ResourcePatternResolver for automatic document discovery.
+
+✅ Extracted metadata from file names.
+
+Example:
+
+    HR-leave-policy.txt
+
+Generated metadata:
+
+    department = HR
+    policyType = leave
+
+✅ Built automated ingestion workflow.
+
+--------------------------------------------------
+
+RAG (Retrieval Augmented Generation)
+
+Manual RAG
+
+✅ Implemented manual retrieval flow.
+
+    Question
+         ↓
+    Vector Search
+         ↓
+    Retrieved Chunks
+         ↓
+    Build Context
+         ↓
+    Send To LLM
+         ↓
+    Answer
+
+✅ Constructed context manually from retrieved documents.
+
+✅ Added custom system instructions.
+
+--------------------------------------------------
+
+Advisor-Based RAG
+
+✅ Implemented QuestionAnswerAdvisor.
+
+    QuestionAnswerAdvisor.builder(vectorStore)
+
+✅ Replaced manual context-building logic with Advisor-based retrieval.
+
+✅ Understood advisor responsibilities:
+
+    Question
+         ↓
+      Advisor
+         ↓
+    Vector Search
+         ↓
+    Context Injection
+         ↓
+        LLM
+         ↓
+      Answer
+
+✅ Configured:
+
+    .topK()
+    .similarityThreshold()
+    .filterExpression()
+
+✅ Compared Manual RAG and Advisor-Based RAG implementations.
+
+--------------------------------------------------
+
+Policy Assistant Project
+
+✅ Built a complete RAG-based policy assistant.
+
+Supported policy categories:
+
+• Leave Policy
+• Vacation Policy
+• Remote Work Policy
+• Expense Policy
+
+✅ Retrieved answers from Vector Store knowledge instead of relying solely on model knowledge.
+
+✅ Tested cross-document retrieval.
+
+✅ Tested metadata-based retrieval.
+
+✅ Validated retrieval quality using similarity scores.
+
+--------------------------------------------------
+
+Key Concepts Learned
+
+✅ Embeddings
+
+✅ Vector Representation
+
+✅ Chunking
+
+✅ Vector Store
+
+✅ Similarity Search
+
+✅ Metadata
+
+✅ Metadata Filtering
+
+✅ Document Ingestion
+
+✅ Manual RAG
+
+✅ Advisor-Based RAG
+
+✅ Multi-Document Retrieval
+
+✅ Retrieval Tuning (topK, similarityThreshold)
+
+✅ Similarity Score Analysis
+
+✅ Policy Assistant Implementation
+
+--------------------------------------------------
+
+Day 3 Status
+
+✅ Embeddings
+
+✅ Chunking
+
+✅ Vector Store
+
+✅ Similarity Search
+
+✅ Metadata
+
+✅ Metadata Filtering
+
+✅ Document Ingestion
+
+✅ Manual RAG
+
+✅ Advisor-Based RAG
+
+✅ Policy Assistant
+
+✅ Day 3 Completed
+
+Next Topic:
+
+➡️ Day 4 – Conversation Memory
+
+Topics:
+• Chat Memory
+• MessageChatMemoryAdvisor
+• ChatMemoryRepository
+• Session-Based Conversations
+• Memory + RAG Integration

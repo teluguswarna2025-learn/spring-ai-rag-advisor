@@ -14,7 +14,9 @@ public class EmbeddingService {
 
 //    Embedding Generation
         public float[] createVector(String text) {
-            return embeddingModel.embed(text);
+            float[] vectors= embeddingModel.embed(text);
+            System.out.println(vectors.length);
+            return vectors;
         }
 
 }
