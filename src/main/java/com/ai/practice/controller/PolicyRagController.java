@@ -19,4 +19,13 @@ public class PolicyRagController {
     String response= policyIngestionService.askPolicy(prompt);
     return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/rag/similarityScores/{prompt}")
+    public ResponseEntity<String> similarityScores(@PathVariable String prompt){
+
+        String response= policyIngestionService.printSimilarityScores(prompt);
+        return ResponseEntity.ok(response);
+    }
+
+
 }

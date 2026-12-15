@@ -12,6 +12,7 @@ public class EmbeddingService {
             this.embeddingModel = embeddingModel;
         }
 
+//    Embedding Generation
         public float[] createVector(String text) {
             return embeddingModel.embed(text);
         }
